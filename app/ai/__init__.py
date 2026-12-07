@@ -1,4 +1,4 @@
-"""Provider-neutral AI components used by Velora."""
+"""Provider-neutral AI components used by Fletorja."""
 
 from .factory import create_provider
 from .service import AIService

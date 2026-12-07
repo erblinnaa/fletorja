@@ -1,6 +1,8 @@
-# Velora — Platformë Inteligjente për Studimin e Studentëve
+# Fletorja — AI Study Notebook
 
-Velora është një aplikacion web universitar në shqip për organizimin e lëndëve, ruajtjen e materialeve, përmbledhjen me AI, gjenerimin e testeve me nga katër alternativa dhe ruajtjen e rezultateve. Është ndërtuar me Flask, SQLAlchemy dhe PostgreSQL.
+An AI study app that turns lecture notes and PDFs into summaries and quizzes for Albanian students.
+
+Fletorja është një aplikacion web universitar në shqip për organizimin e lëndëve, ruajtjen e materialeve, përmbledhjen me AI, gjenerimin e testeve me nga katër alternativa dhe ruajtjen e rezultateve. Është ndërtuar me Flask, SQLAlchemy dhe PostgreSQL.
 
 ## Veçoritë
 

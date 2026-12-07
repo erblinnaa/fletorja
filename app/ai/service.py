@@ -236,7 +236,7 @@ class AIService:
                 raise AIOutputValidationError("Pyetja nuk ka tekst valid.")
             if re.search(r"_{3,}|\.\.\.|plotëso|ploteso", question, re.IGNORECASE):
                 raise AIOutputValidationError(
-                    "Pyetjet me plotësim bosh nuk lejohen në testet e Velora-s."
+                    "Pyetjet me plotësim bosh nuk lejohen në testet e Fletorja-s."
                 )
             if (
                 not isinstance(options, list)

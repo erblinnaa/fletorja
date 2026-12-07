@@ -156,7 +156,7 @@
         const spinner = document.createElement('span');
         spinner.className = 'spinner';
         spinner.setAttribute('aria-hidden', 'true');
-        status.append(spinner, 'Velora po e përgatit… Mund të zgjasë pak, mos e mbyll faqen.');
+        status.append(spinner, 'Fletorja po e përgatit… Mund të zgjasë pak, mos e mbyll faqen.');
         form.parentElement.append(status);
       }
     });

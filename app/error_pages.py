@@ -1,4 +1,4 @@
-"""Faqet e gabimeve në stilin e Velora-s."""
+"""Faqet e gabimeve në stilin e Fletorja-s."""
 
 from flask import current_app
 from flask_wtf.csrf import CSRFError

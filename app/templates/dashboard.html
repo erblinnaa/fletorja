@@ -11,7 +11,7 @@
 {% set first_name = current_user.full_name.split()[0] %}
 {% set untested = rows|selectattr('quizzes', 'equalto', 0)|list|length %}
 <div class="dash">
-  <p class="crumbs desktop-only">Velora / Paneli</p>
+  <p class="crumbs desktop-only">Fletorja / Paneli</p>
 
   <header class="dash-head">
     {% with plain = true %}{% include "partials/_owl.html" %}{% endwith %}

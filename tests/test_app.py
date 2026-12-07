@@ -95,7 +95,7 @@ def test_local_ai_unavailable_is_reported_without_fallback(client):
     client.post("/subjects/new", data={"name": "AI", "description": "", "color": "#6c63ff"})
     from app.models import Subject
     subject = Subject.query.first()
-    content = "Ky është një material studimi mjaftueshëm i gjatë për të testuar lidhjen me shërbimin lokal të inteligjencës artificiale në Velora."
+    content = "Ky është një material studimi mjaftueshëm i gjatë për të testuar lidhjen me shërbimin lokal të inteligjencës artificiale në Fletorja."
     client.post(f"/subjects/{subject.id}/materials", data={"title": "Material", "content": content})
     material = subject.materials[0]
     response = client.post(f"/materials/{material.id}/summarize", follow_redirects=True)

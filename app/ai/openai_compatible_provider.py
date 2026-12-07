@@ -108,7 +108,7 @@ class OpenAICompatibleProvider(AIProvider):
                 "Authorization": f"Bearer {self._api_key}",
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "Velora/1.0",
+                "User-Agent": "Fletorja/1.0",
             },
             method="POST",
         )
