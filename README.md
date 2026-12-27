@@ -82,12 +82,20 @@ Pas klikimit "Fshi", materiali ose lënda mund të kthehet me "Anulo" për 10 se
 ## Nisja
 
 ```cmd
-flask --app run.py run --debug
+flask --app run.py run
 ```
 
 Hap në browser: `http://127.0.0.1:5000`
 
-Opsioni `--debug` është vetëm për zhvillim lokal.
+Për zhvillim lokal shto `--debug`. Debug-u nuk lejohet së bashku me një `--host` të jashtëm.
+
+## Siguria
+
+- Aplikacioni nuk niset me `SECRET_KEY` të dobët.
+- Hyrja kufizohet në 5 përpjekje të gabuara në minutë (20 në orë) për çdo email dhe adresë IP.
+- Header-at: CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`.
+- Cookie-t kërkojnë HTTPS kudo përveç localhost (`SESSION_COOKIE_SECURE`).
+- Varësitë u përditësuan sipas njoftimeve zyrtare: [pypdf GHSA-vxwm-8m4v-3m2w](https://github.com/advisories/GHSA-vxwm-8m4v-3m2w), [Flask GHSA-4grg-w6v8-c28g](https://github.com/advisories/GHSA-4grg-w6v8-c28g), [Flask GHSA-68rp-wp8r-4726](https://github.com/advisories/GHSA-68rp-wp8r-4726).
 
 ## Shërbimet AI dhe zinxhiri rezervë
 

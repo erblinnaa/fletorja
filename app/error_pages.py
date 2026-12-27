@@ -12,6 +12,7 @@ PAGES = {
     404: ("Faqja nuk u gjet", "Adresa mund të jetë e gabuar, ose përmbajtja është fshirë."),
     405: ("Kjo adresë nuk hapet drejtpërdrejt", "Kthehu te faqja e mëparshme dhe përdor butonin përkatës."),
     413: ("Dokumenti është shumë i madh", "Zgjidh një PDF më të vogël ose ngjite vetëm pjesën që të duhet."),
+    429: ("Shumë përpjekje", "Prit disa minuta para se të provosh përsëri."),
     500: ("Ndodhi një gabim në server", "Veprimi nuk u krye. Provo përsëri pas pak."),
 }
 
@@ -33,7 +34,7 @@ def register_error_pages(app):
     def handle_http_error(error):
         return _render(error.code)
 
-    for code in (400, 403, 404, 405, 413):
+    for code in (400, 403, 404, 405, 413, 429):
         app.register_error_handler(code, handle_http_error)
 
     @app.errorhandler(CSRFError)

@@ -8,7 +8,7 @@
   {{ ui.head(page_title, viewport_extra=', viewport-fit=cover') }}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/shell.css') }}">
   {% block head_extra %}{% endblock %}
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     // Para shfaqjes së faqes: llogaria vendos temën dhe shfletuesi e mban mend.
     (function () {
       try { localStorage.setItem('velora-theme', document.documentElement.dataset.theme); } catch (e) {}

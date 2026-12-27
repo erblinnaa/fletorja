@@ -6,13 +6,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-this-key")
+    SECRET_KEY = os.getenv("SECRET_KEY", "")
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
         "postgresql+psycopg://postgres:password@localhost:5432/piss_db",
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", 10 * 1024 * 1024))
+    # Kufiri i fushave të tekstit (jo i dokumentit); vetë teksti kufizohet te forma.
+    MAX_FORM_MEMORY_SIZE = 2 * 1024 * 1024
     UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", str(BASE_DIR / "uploads"))
     AI_PROVIDER = os.getenv("AI_PROVIDER", "groq,gemini")
     OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
@@ -43,3 +45,8 @@ class Config:
     AI_CHUNK_CHARS = int(os.getenv("AI_CHUNK_CHARS", "12000"))
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+    # Bosh: Secure kudo përveç localhost. "1" ose "0" e detyron.
+    SESSION_COOKIE_SECURE = (
+        None if not os.getenv("SESSION_COOKIE_SECURE") else os.getenv("SESSION_COOKIE_SECURE") == "1"
+    )
+    RATELIMIT_STORAGE_URI = "memory://"

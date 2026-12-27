@@ -20,7 +20,7 @@ from sqlalchemy import func
 from werkzeug.utils import secure_filename
 
 from .ai_service import AIServiceError, generate_quiz, summarize_material
-from .extensions import db
+from .extensions import db, limiter
 from .models import Material, Quiz, QuizAttempt, Subject, User, utc_now
 from .overview import (
     activity_grid,
@@ -44,6 +44,16 @@ main_bp.add_app_template_filter(local_time, "local")
 EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 # I njëjti kufi që kontrollon shërbimi AI para përpunimit.
 MIN_AI_CHARS = 80
+MAX_MATERIAL_CHARS = 500_000
+
+
+def failed_login(response):
+    """Vetëm përpjekjet e dështuara harxhojnë kufirin."""
+    return response.status_code != 302
+
+
+def login_key():
+    return f"{request.remote_addr}|{request.form.get('email', '').strip().lower()}"
 
 
 def safe_next_url(target):
@@ -147,6 +157,7 @@ def index():
 
 
 @main_bp.route("/register", methods=["GET", "POST"])
+@limiter.limit("20 per hour", methods=["POST"])
 def register():
     if current_user.is_authenticated:
         return redirect(url_for("main.dashboard"))
@@ -187,6 +198,8 @@ def register():
 
 
 @main_bp.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute;20 per hour", methods=["POST"], key_func=login_key, deduct_when=failed_login)
+@limiter.limit("30 per minute", methods=["POST"], deduct_when=failed_login)
 def login():
     if current_user.is_authenticated:
         return redirect(url_for("main.dashboard"))
@@ -475,6 +488,8 @@ def add_material(subject_id):
 
     if not content and "pdf_file" not in errors:
         errors["content"] = "Shto tekst ose zgjidh një PDF me përmbajtje."
+    elif len(content) > MAX_MATERIAL_CHARS:
+        errors["content"] = "Teksti është shumë i gjatë. Ndaje në disa materiale."
 
     if errors:
         return render_subject(subject, errors)

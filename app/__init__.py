@@ -1,4 +1,6 @@
 import logging
+import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -7,7 +9,8 @@ from flask import Flask
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from .config import Config
-from .extensions import csrf, db, login_manager
+from .extensions import csrf, db, limiter, login_manager
+from .security import check_debug_host, check_secret_key, init_security
 
 
 def configure_ai_log():
@@ -28,6 +31,12 @@ def create_app(test_config=None):
     app.config.from_object(Config)
     if test_config:
         app.config.update(test_config)
+    if app.config.get("TESTING"):
+        # Testet bëjnë shumë hyrje; kufizimi ka testet e veta.
+        app.config.setdefault("RATELIMIT_ENABLED", False)
+    else:
+        check_secret_key(app.config.get("SECRET_KEY"))
+    check_debug_host(app.debug, sys.argv, os.environ)
 
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
@@ -35,6 +44,8 @@ def create_app(test_config=None):
     db.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
+    limiter.init_app(app)
+    init_security(app)
 
     from . import models, soft_delete  # noqa: F401
     from .error_pages import register_error_pages

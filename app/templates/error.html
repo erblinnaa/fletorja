@@ -3,7 +3,7 @@
 <html lang="sq" data-theme="light">
 <head>
   {{ ui.head(title) }}
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     try {
       var saved = localStorage.getItem('velora-theme');
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
