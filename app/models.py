@@ -57,6 +57,7 @@ class Subject(db.Model):
         db.Integer,
         db.ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
     )
     name = db.Column(db.String(120), nullable=False)
     description = db.Column(db.Text, default="")
@@ -86,6 +87,7 @@ class Material(db.Model):
         db.Integer,
         db.ForeignKey("subjects.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
     )
     title = db.Column(db.String(180), nullable=False)
     content = db.Column(db.Text, nullable=False)
@@ -97,6 +99,7 @@ class Material(db.Model):
     deleted_at = db.Column(db.DateTime(timezone=True))
 
     subject = db.relationship("Subject", back_populates="materials")
+    quizzes = db.relationship("Quiz", back_populates="material")
 
 
 class Quiz(db.Model):
@@ -107,12 +110,20 @@ class Quiz(db.Model):
         db.Integer,
         db.ForeignKey("subjects.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
+    )
+    # Materiali nga i cili u krijua testi; bosh kur materiali është fshirë.
+    material_id = db.Column(
+        db.Integer,
+        db.ForeignKey("materials.id", ondelete="SET NULL"),
+        index=True,
     )
     title = db.Column(db.String(180), nullable=False)
     questions_json = db.Column(db.JSON, nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), default=utc_now, nullable=False)
 
     subject = db.relationship("Subject", back_populates="quizzes")
+    material = db.relationship("Material", back_populates="quizzes")
     attempts = db.relationship(
         "QuizAttempt",
         back_populates="quiz",
@@ -128,11 +139,13 @@ class QuizAttempt(db.Model):
         db.Integer,
         db.ForeignKey("quizzes.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
     )
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
     )
     score = db.Column(db.Integer, nullable=False)
     total_questions = db.Column(db.Integer, nullable=False)

@@ -48,7 +48,8 @@ def add_subject(user, name, materials=0):
 def add_quiz(subject, title="Test: Ligjërata 1", attempts=()):
     """`attempts` është listë me çifte (pikët nga 10, para sa ditësh)."""
     student = subject.owner
-    quiz = Quiz(subject=subject, title=title, questions_json=[])
+    material = next((m for m in subject.materials if title == f"Test: {m.title}"), None)
+    quiz = Quiz(subject=subject, material=material, title=title, questions_json=[])
     for score, age in attempts:
         quiz.attempts.append(QuizAttempt(student=student, score=score, total_questions=10, answers_json={}, created_at=days_ago(age)))
     db.session.add(quiz)
@@ -155,7 +156,7 @@ def test_review_starts_after_fourteen_days_and_oldest_comes_first():
     assert [item["subject"].name for item in items] == ["e re", "40 ditë", "15 ditë"]
 
 
-def test_material_counts_as_tested_by_quiz_title(app):
+def test_material_counts_once_however_many_quizzes_it_has(app):
     user = User(full_name="Student Test", email="a@example.com", password_hash="x")
     subject = add_subject(user, "Algoritme", materials=3)
     add_quiz(subject, "Test: Ligjërata 2")

@@ -9,7 +9,7 @@ from flask import Flask
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from .config import Config
-from .extensions import csrf, db, limiter, login_manager
+from .extensions import csrf, db, limiter, login_manager, migrate
 from .security import check_debug_host, check_secret_key, init_security
 
 
@@ -42,6 +42,7 @@ def create_app(test_config=None):
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
 
     db.init_app(app)
+    migrate.init_app(app, db, directory=str(Path(__file__).resolve().parent.parent / "migrations"))
     login_manager.init_app(app)
     csrf.init_app(app)
     limiter.init_app(app)
@@ -53,23 +54,6 @@ def create_app(test_config=None):
 
     app.register_blueprint(main_bp)
     register_error_pages(app)
-
-    with app.app_context():
-        soft_delete.ensure_schema()
-
-    @app.cli.command("init-db")
-    def init_db_command():
-        """Krijon tabelat e databazës PostgreSQL."""
-        with app.app_context():
-            db.create_all()
-            if not soft_delete.ensure_schema():
-                from click import ClickException
-
-                raise ClickException(
-                    "Databaza nuk u përditësua. Ekzekuto si pronar i tabelave: "
-                    + soft_delete.UPGRADE_SQL
-                )
-        print("Databaza u inicializua me sukses.")
 
     @app.cli.command("ai-check")
     def ai_check_command():

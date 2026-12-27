@@ -55,15 +55,14 @@ def subject_rows(subjects, attempts):
 
     rows = []
     for subject in subjects:
-        # Testi nuk ruan lidhje me materialin, prandaj njihet nga titulli.
-        titles = {quiz.title for quiz in subject.quizzes}
+        tested = {quiz.material_id for quiz in subject.quizzes}
         own = by_subject.get(subject.id, [])
         rows.append(
             {
                 "subject": subject,
                 "materials": len(subject.materials),
                 "quizzes": len(subject.quizzes),
-                "tested": sum(quiz_title(m.title) in titles for m in subject.materials),
+                "tested": sum(material.id in tested for material in subject.materials),
                 "last": own[0] if own else None,
                 "average": average_percent(own),
             }

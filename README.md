@@ -68,14 +68,37 @@ Modelet, kufijtë dhe kohët e pritjes janë të shpjeguara në `.env.example`. 
 Pastaj krijo tabelat:
 
 ```cmd
-flask --app run.py init-db
+flask --app run.py db upgrade
 ```
 
-Databazat e krijuara më herët përditësohen vetë kur nis aplikacioni (shtohet kolona `deleted_at`), nëse përdoruesi i aplikacionit i zotëron tabelat. Nëse tabelat i zotëron `postgres`, ekzekuto një herë:
+### Migrimet
+
+Ndryshimet e skemës bëhen me Flask-Migrate (dosja `migrations/`). Pas çdo `git pull` ekzekuto `flask --app run.py db upgrade`.
+
+Një databazë e krijuar **para** migrimeve shënohet vetëm një herë, pastaj përditësohet:
 
 ```cmd
-psql -U postgres -d piss_db -c "ALTER TABLE subjects ADD COLUMN IF NOT EXISTS deleted_at timestamptz; ALTER TABLE materials ADD COLUMN IF NOT EXISTS deleted_at timestamptz;"
+backup.bat
+flask --app run.py db stamp 0001
+flask --app run.py db upgrade
 ```
+
+Përdoruesi i aplikacionit duhet të jetë pronar i tabelave. Nëse i zotëron `postgres`, ndrysho pronarin me `ALTER TABLE emri OWNER TO piss_user;` për çdo tabelë.
+
+Pas ndryshimit të `app/models.py`: `flask --app run.py db migrate -m "pershkrimi"`, kontrollo skedarin e ri, pastaj `db upgrade`.
+
+### Backup dhe rikthim
+
+`backup.bat` ruan databazën te `backups\` (lexon `DATABASE_URL` nga `.env`; dosja nuk hyn në git). Kopjoji dosjet `.dump` edhe jashtë këtij kompjuteri.
+
+Rikthimi bëhet në një databazë të re, që ekzistuesja të mos preket:
+
+```cmd
+createdb -U postgres -O piss_user piss_db_restore
+pg_restore -U postgres -d piss_db_restore --no-owner --role=piss_user backups\EMRI.dump
+```
+
+Pastaj drejto `DATABASE_URL` te `piss_db_restore`.
 
 Pas klikimit "Fshi", materiali ose lënda mund të kthehet me "Anulo" për 10 sekonda.
 
@@ -166,10 +189,13 @@ app/
   main.py             Route-t e aplikacionit
   overview.py         Llogaritjet e panelit dhe ora e Kosovës
   soft_delete.py      Fshirja me mundësi anulimi
+  security.py         Header-at, cookie-t, kontrolli i çelësit
   summary_format.py   Formatimi i përmbledhjes dhe blloqet e kodit
   error_pages.py      Faqet e gabimeve
   templates/          UI HTML në shqip
   static/             CSS dhe JavaScript
+migrations/           Migrimet e databazës
+scripts/backup.py     Backup me pg_dump (backup.bat)
 tests/                Testet
 run.py                Entry point Flask
 ```

@@ -632,6 +632,7 @@ def create_quiz(subject_id):
 
         quiz = Quiz(
             subject=subject,
+            material=material,
             title=quiz_title(material.title),
             questions_json=questions,
         )

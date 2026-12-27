@@ -1,13 +1,12 @@
 from datetime import timedelta
 
 import pytest
-from sqlalchemy import inspect, text
 
 from app import create_app
 from app.ai.service import AIService
 from app.extensions import db
 from app.models import Material, Quiz, QuizAttempt, Subject, User, utc_now
-from app.soft_delete import ensure_schema, including_deleted
+from app.soft_delete import including_deleted
 from app.summary_format import parse_summary
 
 CONFIG = {"TESTING": True, "WTF_CSRF_ENABLED": False, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "SECRET_KEY": "test-secret"}
@@ -38,7 +37,7 @@ def data(app, client):
         student = User.query.one()
         subject = Subject(owner=student, name="Algoritme")
         material = Material(subject=subject, title="Ligjërata e parë", content="Tekst")
-        quiz = Quiz(subject=subject, title="Test: Ligjërata e parë", questions_json=[])
+        quiz = Quiz(subject=subject, material=material, title="Test: Ligjërata e parë", questions_json=[])
         attempt = QuizAttempt(quiz=quiz, student=student, score=1, total_questions=2, answers_json={})
         db.session.add_all([subject, material, quiz, attempt])
         db.session.commit()
@@ -109,6 +108,9 @@ def test_undo_expires_and_the_next_request_removes_the_row(app, client, data, ki
     age(app, model, data[kind], 60)
     assert "Koha për anulim ka kaluar." in restore(client, kind, data)
     assert stored(app, model, data[kind]) is None
+    if kind == "material":
+        # Testi dhe rezultatet mbeten edhe pa materialin.
+        assert stored(app, Quiz, data["quiz"]).material_id is None
 
 
 def test_purging_a_subject_removes_everything_in_it(app, client, data):
@@ -133,17 +135,6 @@ def test_restore_needs_the_csrf_token(app, client, data):
     app.config["WTF_CSRF_ENABLED"] = True
     assert client.post(f"/materials/{data['material']}/restore").status_code == 400
     assert stored(app, Material, data["material"]).deleted_at is not None
-
-
-def test_old_database_gets_the_new_column_without_losing_rows(app, client, data):
-    with app.app_context():
-        for table in ("subjects", "materials"):
-            db.session.execute(text(f"ALTER TABLE {table} DROP COLUMN deleted_at"))
-        db.session.commit()
-        assert ensure_schema() and ensure_schema()
-        for table in ("subjects", "materials"):
-            assert "deleted_at" in {column["name"] for column in inspect(db.engine).get_columns(table)}
-    assert "Ligjërata e parë" in page(client, f"/subjects/{data['subject']}")
 
 
 def summary_with(examples):

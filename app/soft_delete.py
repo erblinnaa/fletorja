@@ -4,18 +4,13 @@
 fshihen përfundimisht në kërkesën e parë të studentit pasi kalon afati.
 """
 
-import logging
 from datetime import timedelta
 
-from sqlalchemy import event, inspect, select, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy import event, select
 from sqlalchemy.orm import Session, with_loader_criteria
 
 from .extensions import db
 from .models import Material, Quiz, QuizAttempt, Subject, utc_now
-
-
-logger = logging.getLogger(__name__)
 
 # Sa sekonda shfaqet "Anulo".
 UNDO_SECONDS = 10
@@ -98,36 +93,3 @@ def deleted_material(material_id, user_id):
             )
             .first()
         )
-
-
-UPGRADE_SQL = (
-    "ALTER TABLE subjects ADD COLUMN IF NOT EXISTS deleted_at timestamptz; "
-    "ALTER TABLE materials ADD COLUMN IF NOT EXISTS deleted_at timestamptz;"
-)
-
-
-def ensure_schema() -> bool:
-    """Shton kolonën `deleted_at` te databazat e krijuara para saj. Nuk ndryshon asgjë tjetër.
-
-    Kthen False kur databaza nuk u përditësua dot.
-    """
-    column_type = db.DateTime(timezone=True).compile(dialect=db.engine.dialect)
-    try:
-        inspector = inspect(db.engine)
-        for table in ("subjects", "materials"):
-            if not inspector.has_table(table):
-                continue
-            if "deleted_at" in {column["name"] for column in inspector.get_columns(table)}:
-                continue
-            with db.engine.begin() as connection:
-                connection.execute(text(f"ALTER TABLE {table} ADD COLUMN deleted_at {column_type}"))
-            logger.warning("Database updated: added column %s.deleted_at", table)
-    except SQLAlchemyError as exc:
-        logger.error(
-            "Database could not be updated (%s). If the app's database user does not own "
-            "the tables, run this once as their owner (e.g. postgres): %s",
-            type(exc).__name__,
-            UPGRADE_SQL,
-        )
-        return False
-    return True

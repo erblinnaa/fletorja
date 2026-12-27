@@ -12,3 +12,4 @@ uploads/*
 *.log
 .DS_Store
 pgpass.conf
+backups/
