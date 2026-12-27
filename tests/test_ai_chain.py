@@ -374,3 +374,15 @@ def test_factory_puts_cerebras_second_only_when_it_has_a_key():
         with application.app_context():
             assert [p.name for p in factory.create_provider().providers] == expected
 
+
+
+@pytest.mark.parametrize("chain, expected", [("ollama", 600), ("groq,gemini", 90)])
+def test_local_only_ai_has_its_own_time_limit(chain, expected):
+    from app.ai_service import _service
+
+    application = _app(
+        AI_PROVIDER=chain, GROQ_API_KEY="g", GEMINI_API_KEY="m",
+        OLLAMA_TIMEOUT_SECONDS=600, AI_TOTAL_TIMEOUT_SECONDS=90,
+    )
+    with application.app_context():
+        assert _service().provider.deadline.seconds == expected

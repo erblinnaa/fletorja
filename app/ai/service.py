@@ -163,6 +163,10 @@ class AIService:
             if not missing:
                 return collected
 
+        # Pa citate të vërteta përmbledhja jepet pa to; citate të rreme nuk shfaqen kurrë.
+        if missing_fields(collected) == ["source_excerpts"]:
+            return collected
+
         raise AIOutputValidationError(
             "Përmbledhja nuk kaloi kontrollin kundrejt materialit. Mungojnë: "
             + ", ".join(missing_fields(collected))
@@ -174,7 +178,7 @@ class AIService:
             f"Titulli: {summary['title']}\n"
             f"Pikat: {' | '.join(summary['key_points'])}\n"
             f"Konceptet: {' | '.join(summary['concepts'])}\n"
-            f"Fragmente burimore: {' | '.join(summary['source_excerpts'])}"
+            f"Fragmente burimore: {' | '.join(summary.get('source_excerpts', []))}"
         ]
         if summary.get("introduction"):
             parts.append(f"Hyrje: {summary['introduction']}")
@@ -203,10 +207,11 @@ class AIService:
             sections.append("Për përgatitjen e provimit:\n" + points(summary["exam_points"]))
         if summary.get("conclusion"):
             sections.append(f"Përfundim:\n{summary['conclusion']}")
-        sections.append(
-            "Prova nga materiali:\n"
-            + "\n".join(f'- "{one_line(item)}"' for item in summary["source_excerpts"])
-        )
+        if summary.get("source_excerpts"):
+            sections.append(
+                "Prova nga materiali:\n"
+                + "\n".join(f'- "{one_line(item)}"' for item in summary["source_excerpts"])
+            )
         return "\n\n".join(sections)
 
     @staticmethod

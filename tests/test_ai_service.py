@@ -68,7 +68,7 @@ def test_summary_parses_richer_albanian_learning_sections():
     assert "Përfundim:" in summary
 
 
-def test_summary_accepts_grounded_paraphrased_evidence():
+def test_summary_drops_paraphrased_evidence_instead_of_quoting_it():
     material = (
         "Fotosinteza është procesi me të cilin bimët prodhojnë ushqim. "
         "Ajo përdor dritën, ujin dhe dioksidin e karbonit. "
@@ -103,10 +103,11 @@ def test_summary_accepts_grounded_paraphrased_evidence():
 
     summary = AIService(provider).summarize_material(material)
 
-    assert "Bimët krijojnë ushqim duke përdorur dritën." in summary
+    assert "Bimët krijojnë ushqim duke përdorur dritën." not in summary
+    assert "Prova nga materiali" not in summary
 
 
-def test_summary_rejects_unsupported_paraphrase():
+def test_summary_never_quotes_a_sentence_the_material_does_not_have():
     material = (
         "Fotosinteza është procesi me të cilin bimët prodhojnë ushqim. "
         "Ajo përdor dritën, ujin dhe dioksidin e karbonit. "
@@ -122,8 +123,7 @@ def test_summary_rejects_unsupported_paraphrase():
         }
     ])
 
-    with pytest.raises(AIOutputValidationError):
-        AIService(provider).summarize_material(material)
+    assert "Graviteti" not in AIService(provider).summarize_material(material)
 
 
 def test_summary_removes_unrelated_claim_and_keeps_the_rest():

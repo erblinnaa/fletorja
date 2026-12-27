@@ -170,7 +170,7 @@ def test_code_with_blank_lines_stays_in_one_block():
 def test_old_summary_with_code_on_one_line_is_shown_as_code():
     old = 'Titulli\n\nShembuj praktikë:\n- public class A { int x; }\n- Një shembull; me fjalë.\n\nPërfundim:\nFund.'
     blocks = parse_summary(old)
-    assert ("code", "public class A { int x; }") in blocks
+    assert ("code", "public class A {\n    int x;\n}") in blocks
     assert ("list", ["Një shembull; me fjalë."]) in blocks
 
 

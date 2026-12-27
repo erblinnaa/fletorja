@@ -558,7 +558,7 @@ def material_summary(material_id):
     return render_template(
         "subjects/summary.html",
         material=material,
-        blocks=parse_summary(material.summary),
+        blocks=parse_summary(material.summary, material.content),
     )
 
 

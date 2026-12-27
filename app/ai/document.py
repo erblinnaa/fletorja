@@ -18,8 +18,11 @@ def normalize_text(content: str, max_chars: int = 30000) -> str:
             "Materiali është bosh. Shto tekst para se të vazhdosh."
         )
 
-    text = re.sub(r"\s+", " ", content).strip()
-    if len(text) < 80:
+    # Rreshtat ruhen: pa ta modeli e sheh (dhe e kopjon) kodin në një rresht.
+    text = content.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"[^\S\n]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(" ".join(text.split())) < 80:
         raise AIOutputValidationError(
             "Materiali është shumë i shkurtër për përpunim edukativ."
         )
@@ -28,39 +31,54 @@ def normalize_text(content: str, max_chars: int = 30000) -> str:
 
 
 def chunk_text(content: str, max_chars: int = 6000) -> list[str]:
-    """Split text on sentence boundaries while preserving source text."""
-    sentences = re.split(r"(?<=[.!?])\s+", content.strip())
+    """Split text on sentence and line boundaries while preserving source text."""
+    # Pjesët me indeks tek janë ndarëset, që ruhen brenda çdo copëze.
+    parts = re.split(r"((?<=[.!?])\s+|\n+)", content.strip())
     chunks = []
-    current = []
-    current_length = 0
+    current = ""
 
-    for sentence in sentences:
-        sentence = sentence.strip()
-        if not sentence:
+    for index in range(0, len(parts), 2):
+        piece = parts[index]
+        if not piece.strip():
             continue
+        separator = parts[index - 1] if index else ""
+        if current and len(current) + len(separator) + len(piece) > max_chars:
+            chunks.append(current.strip())
+            current = piece
+        else:
+            current = current + separator + piece if current else piece
 
-        if current and current_length + len(sentence) + 1 > max_chars:
-            chunks.append(" ".join(current))
-            current = []
-            current_length = 0
-
-        current.append(sentence)
-        current_length += len(sentence) + 1
-
-    if current:
-        chunks.append(" ".join(current))
+    if current.strip():
+        chunks.append(current.strip())
 
     return chunks or [content.strip()]
 
 
+# PDF-të dhe modelet shkruajnë thonjëza e viza të ndryshme për të njëjtin tekst.
+_TYPOGRAPHY = str.maketrans({
+    "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
+    "‘": "'", "’": "'", "–": "-", "—": "-", "\u00ad": None,
+})
+
+
 def compact_whitespace(value: str) -> str:
-    return re.sub(r"\s+", " ", value or "").strip().casefold()
+    text = (value or "").translate(_TYPOGRAPHY)
+    return re.sub(r"\s+", " ", text).strip().casefold()
 
 
 def contains_source_excerpt(material: str, excerpt: str) -> bool:
     excerpt_text = compact_whitespace(excerpt)
     material_text = compact_whitespace(material)
     return bool(excerpt_text) and excerpt_text in material_text
+
+
+def quoted_in_source(material: str, quote: str) -> bool:
+    """True vetëm kur citati gjendet fjalë për fjalë te materiali.
+
+    Lejohen vetëm thonjëzat rrethuese dhe pika në fund, që modelet i shtojnë vetë.
+    """
+    text = (quote or "").strip().strip('"“”„«»').rstrip(" .…").strip()
+    return contains_source_excerpt(material, text)
 
 
 def _content_tokens(value: str) -> set[str]:

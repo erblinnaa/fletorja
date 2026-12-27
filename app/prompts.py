@@ -26,7 +26,7 @@ SUMMARY_FIELDS = {
     "examples": '["0 deri 3 shembuj nga materiali"]',
     "exam_points": '["2 deri 5 pika për provim"]',
     "conclusion": '"1 deri 2 fjali"',
-    "source_excerpts": '["1 deri 3 fjali të shkurtra të kopjuara nga materiali"]',
+    "source_excerpts": '["1 deri 3 fjali të shkurtra, të kopjuara fjalë për fjalë nga materiali"]',
 }
 
 

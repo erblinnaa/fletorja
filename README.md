@@ -58,7 +58,7 @@ Hap `.env` (i kopjuar nga `.env.example`) dhe plotëso vlerat:
 ```env
 SECRET_KEY=vendos-nje-vlere-te-rastesishme-te-gjate
 DATABASE_URL=postgresql+psycopg://piss_user:FJALEKALIMI@localhost:5432/piss_db
-AI_PROVIDER=groq,gemini,ollama
+AI_PROVIDER=groq,gemini
 GROQ_API_KEY=
 GEMINI_API_KEY=
 ```
@@ -97,7 +97,7 @@ Opsioni `--debug` është vetëm për zhvillim lokal.
 |---|---|---|---|
 | 1 | Groq | `GROQ_API_KEY`, `GROQ_MODEL` | [console.groq.com](https://console.groq.com) |
 | 2 | Gemini | `GEMINI_API_KEY`, `GEMINI_MODEL` | [aistudio.google.com](https://aistudio.google.com/apikey) |
-| 3 | Ollama (lokal) | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Nuk kërkon çelës |
+| veç | Ollama (lokal, vetëm si zgjedhje offline) | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Nuk kërkon çelës |
 
 Mbështeten edhe OpenRouter (`openrouter`), Mistral (`mistral`) dhe Cerebras (`cerebras`) si opsione shtesë. Shërbimet cloud kanë kufij përdorimi që vendosen nga vetë ofruesit.
 
@@ -106,7 +106,8 @@ Si funksionon:
 - Shërbimet pa çelës API anashkalohen.
 - Kur Groq arrin limitin, pritet pak nëse limiti lirohet shpejt; përndryshe provohet shërbimi tjetër. Me Mistral ose Cerebras në zinxhir kalohet menjëherë te ata.
 - Një përmbledhje ose test zgjat më së shumti `AI_TOTAL_TIMEOUT_SECONDS` (90 sekonda); pastaj shfaqet gabim.
-- Ollama provohet vetëm kur është i nisur dhe modeli është shkarkuar.
+- Ollama nuk është pjesë e zinxhirit: pa GPU të fortë është shumë i ngadaltë. Kur zgjidhet vetëm ai, ka kufirin e vet (`OLLAMA_TIMEOUT_SECONDS`).
+- Citatet te "Prova nga materiali" shfaqen vetëm kur gjenden fjalë për fjalë te materiali.
 - Kur një shërbim arrin limitin, nuk përgjigjet ose kthen përgjigje të pavlefshme, provohet tjetri.
 - Përmbledhja kontrollohet element për element. Elementet bosh, në alfabet tjetër ose pa terma të përbashkët me materialin hiqen. Përsëriten vetëm fushat e domosdoshme që mungojnë, deri në `AI_MAX_ATTEMPTS` herë; arsyet shfaqen në terminal (`AI summary check`). Kontrolli krahason fjalë, jo kuptim, prandaj krahasoje përmbledhjen me materialin.
 - Teksti ndahet në pjesë prej `AI_CHUNK_CHARS` (12000) shkronjash, që të bëhen sa më pak thirrje.

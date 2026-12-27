@@ -7,7 +7,7 @@ kërkohen përsëri nga modeli.
 
 from dataclasses import dataclass
 
-from .document import grounding_score, has_foreign_script
+from .document import grounding_score, has_foreign_script, quoted_in_source
 
 
 TEXT_FIELDS = ("title", "introduction", "conclusion")
@@ -28,8 +28,6 @@ REQUIRED = {"title": 1, "key_points": 2, "concepts": 2, "source_excerpts": 1}
 
 # Pjesa e termave kyç të një elementi që duhet të gjendet te materiali.
 MINIMUM_OVERLAP = 0.25
-# Provat burimore duhet të ndajnë të paktën dy terma me materialin.
-MINIMUM_EXCERPT_TERMS = 2
 
 
 @dataclass(frozen=True)
@@ -53,9 +51,12 @@ def check_item(field: str, value, source: str) -> tuple[str, str] | None:
     if has_foreign_script(value, source):
         return "foreign_language", ""
 
+    # Citati i paraqitet studentit si tekst i materialit, prandaj duhet të jetë i tillë.
+    if field == "source_excerpts":
+        return None if quoted_in_source(source, value) else ("not_verbatim", "")
+
     shared, total = grounding_score(source, value)
-    needed = MINIMUM_EXCERPT_TERMS if field == "source_excerpts" else 1
-    if shared < min(needed, total or needed) or shared < MINIMUM_OVERLAP * total:
+    if shared < min(1, total or 1) or shared < MINIMUM_OVERLAP * total:
         return "not_supported", f"shared_terms={shared}/{total}"
     return None
 

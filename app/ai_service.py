@@ -29,7 +29,10 @@ def _service():
     # Edhe një shërbim i vetëm kalon nga zinxhiri, që të vlejë kufiri i kohës.
     if not isinstance(provider, FallbackProvider):
         provider = FallbackProvider([provider])
-    provider.deadline = Deadline(current_app.config["AI_TOTAL_TIMEOUT_SECONDS"])
+    # Modeli lokal në CPU është shumë më i ngadaltë, prandaj ka kufirin e vet.
+    local_only = [item.name for item in provider.providers] == ["ollama"]
+    limit = "OLLAMA_TIMEOUT_SECONDS" if local_only else "AI_TOTAL_TIMEOUT_SECONDS"
+    provider.deadline = Deadline(current_app.config[limit])
     return AIService(
         provider=provider,
         max_input_chars=current_app.config["AI_MAX_INPUT_CHARS"],

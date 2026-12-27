@@ -7,7 +7,7 @@ from app.models import Quiz
 
 @pytest.fixture()
 def app(tmp_path):
-    application = create_app({"TESTING": True, "WTF_CSRF_ENABLED": False, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "UPLOAD_FOLDER": str(tmp_path), "SECRET_KEY": "test-secret", "AI_PROVIDER": "ollama", "AI_TIMEOUT_SECONDS": 1, "OLLAMA_TIMEOUT_SECONDS": 1})
+    application = create_app({"TESTING": True, "WTF_CSRF_ENABLED": False, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "UPLOAD_FOLDER": str(tmp_path), "SECRET_KEY": "test-secret", "AI_PROVIDER": "ollama", "OLLAMA_BASE_URL": "http://127.0.0.1:9", "AI_TIMEOUT_SECONDS": 1, "OLLAMA_TIMEOUT_SECONDS": 10})
     with application.app_context():
         db.create_all()
         yield application
