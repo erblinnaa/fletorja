@@ -5,7 +5,7 @@
 <p class="sub">Pamja dhe të dhënat e llogarisë.</p>
 
 <div class="h2"><h2 id="theme-title">Pamja</h2></div>
-<form method="post" action="{{ url_for('main.settings') }}" class="form-stack">
+<form method="post" action="{{ url_for('auth.settings') }}" class="form-stack">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <fieldset class="field" aria-labelledby="theme-title">
     {% for value, label, text in [('light', 'E çelët', 'Sfond i bardhë me tekst të errët.'), ('dark', 'E errët', 'Sfond i errët për studim në mbrëmje.')] %}
@@ -24,7 +24,7 @@
     <dt>Emri</dt><dd>{{ current_user.full_name }}</dd>
     <dt>Email</dt><dd>{{ current_user.email }}</dd>
   </dl>
-  <form method="post" action="{{ url_for('main.logout') }}" class="phone-only sign-out">
+  <form method="post" action="{{ url_for('auth.logout') }}" class="phone-only sign-out">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button class="button-outline" type="submit">Dil nga llogaria</button>
   </form>

@@ -6,7 +6,7 @@
 
 <form method="post" class="box" id="card" data-loading="Duke hyrë…">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <h1 class="title"><a href="{{ url_for('main.index') }}">Fletorja</a></h1>
+  <h1 class="title"><a href="{{ url_for('dashboard.index') }}">Fletorja</a></h1>
   <p class="sub"><span class="on-day">Bufi të pret. Hyr të mësosh.</span><span class="on-night">Mirë se u ktheve. Bufi s'ka fjetur.</span></p>
 
   <label class="lb" for="email"><span>Email</span></label>
@@ -25,6 +25,6 @@
 
   {{ auth.alerts(errors) }}
   <button class="go" type="submit"><span class="spin" aria-hidden="true"></span><span class="gt">Hyr</span></button>
-  <div class="foot">E re këtu? <a href="{{ url_for('main.register') }}">Krijo llogari</a></div>
+  <div class="foot">E re këtu? <a href="{{ url_for('auth.register') }}">Krijo llogari</a></div>
 </form>
 {% endblock %}

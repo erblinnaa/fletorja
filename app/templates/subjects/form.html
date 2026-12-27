@@ -2,7 +2,7 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ 'Ndrysho lëndën' if subject else 'Krijo lëndë' }}{% endblock %}
 {% block content %}
-{% set back = url_for('main.subject_detail', subject_id=subject.id) if subject else url_for('main.dashboard') %}
+{% set back = url_for('subjects.subject_detail', subject_id=subject.id) if subject else url_for('dashboard.dashboard') %}
 {% set posted = request.method == 'POST' %}
 {% set colors = [('#337ea9', 'Blu'), ('#9065b0', 'Vjollcë'), ('#c14c8a', 'Rozë'), ('#d44c47', 'E kuqe'), ('#d9730d', 'Portokalli'), ('#448361', 'E gjelbër'), ('#787774', 'Gri')] %}
 {% set selected = (request.form.get('color') if posted else (subject.color if subject else '#337ea9'))|default('#337ea9', true)|lower %}

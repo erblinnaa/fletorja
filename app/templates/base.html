@@ -2,21 +2,15 @@
 {% import "_macros.html" as ui %}
 {% set side = sidebar_data() %}
 <!doctype html>
-<html lang="sq" data-theme="{{ current_user.theme if current_user.theme in ['dark', 'light'] else 'light' }}">
+<html lang="sq" data-account-theme="{{ 'dark' if current_user.theme == 'dark' else 'light' }}" data-theme="{{ current_user.theme if current_user.theme in ['dark', 'light'] else 'light' }}">
 <head>
   {% set page_title %}{% block title %}Studim{% endblock %}{% endset %}
   {{ ui.head(page_title, viewport_extra=', viewport-fit=cover') }}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/shell.css') }}">
   {% block head_extra %}{% endblock %}
-  <script nonce="{{ csp_nonce() }}">
-    // Para shfaqjes së faqes: llogaria vendos temën dhe shfletuesi e mban mend.
-    (function () {
-      try { localStorage.setItem('velora-theme', document.documentElement.dataset.theme); } catch (e) {}
-    })();
-  </script>
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
-<body data-theme-url="{{ url_for('main.settings') }}" data-csrf="{{ csrf_token() }}">
+<body data-theme-url="{{ url_for('auth.settings') }}" data-csrf="{{ csrf_token() }}">
   <a class="skip-link" href="#main">Kalo te përmbajtja</a>
 
   {% include "partials/_topbar.html" %}

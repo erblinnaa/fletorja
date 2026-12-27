@@ -15,7 +15,6 @@ class Config:
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", 10 * 1024 * 1024))
     # Kufiri i fushave të tekstit (jo i dokumentit); vetë teksti kufizohet te forma.
     MAX_FORM_MEMORY_SIZE = 2 * 1024 * 1024
-    UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", str(BASE_DIR / "uploads"))
     AI_PROVIDER = os.getenv("AI_PROVIDER", "groq,gemini")
     OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
     OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")

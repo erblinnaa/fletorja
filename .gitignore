@@ -7,8 +7,7 @@ __pycache__/
 *.zip
 .coverage
 instance/
-uploads/*
-!uploads/.gitkeep
+uploads/
 *.log
 .DS_Store
 pgpass.conf

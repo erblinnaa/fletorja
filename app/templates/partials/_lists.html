@@ -10,7 +10,7 @@
     {% set materials = ui.count(row.materials, 'material', 'materiale') %}
     <tr>
       <td class="c-name">
-        <a class="cell-link" href="{{ url_for('main.subject_detail', subject_id=row.subject.id) }}">
+        <a class="cell-link" href="{{ url_for('subjects.subject_detail', subject_id=row.subject.id) }}">
           <span class="name">{{ ui.square(row.subject.color) }}{{ row.subject.name }}</span>
           <span class="ds desktop-only">{{ materials }} · {{ ui.count(row.quizzes, 'test', 'teste') }}</span>
           <span class="ds phone-only">{{ materials }} · {{ row.tested }} nga {{ row.materials }} të testuara</span>
@@ -23,13 +23,13 @@
       <td class="c-score">{% if row.last %}{{ ui.score_tag(row.last) }}{% else %}<span class="tag tag-warn">Pa test</span>{% endif %}</td>
     </tr>
     {% endfor %}
-    <tr class="new-row"><td colspan="3"><a class="cell-link muted" href="{{ url_for('main.create_subject') }}">+ Lëndë e re</a></td></tr>
+    <tr class="new-row"><td colspan="3"><a class="cell-link muted" href="{{ url_for('subjects.create_subject') }}">+ Lëndë e re</a></td></tr>
   </tbody>
 </table>
 {% else %}
 <div class="blank">
   <p>Ende nuk ke asnjë lëndë.</p>
-  <a class="button" href="{{ url_for('main.create_subject') }}">Lëndë e re</a>
+  <a class="button" href="{{ url_for('subjects.create_subject') }}">Lëndë e re</a>
 </div>
 {% endif %}
 {% endmacro %}

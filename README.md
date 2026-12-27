@@ -186,7 +186,7 @@ app/
   config.py           Konfigurimi nga environment
   extensions.py       SQLAlchemy, Login Manager, CSRF
   models.py           Modelet e databazës
-  main.py             Route-t e aplikacionit
+  views/              Route-t: auth, dashboard, subjects, materials, quizzes
   overview.py         Llogaritjet e panelit dhe ora e Kosovës
   soft_delete.py      Fshirja me mundësi anulimi
   security.py         Header-at, cookie-t, kontrolli i çelësit

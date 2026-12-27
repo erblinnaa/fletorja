@@ -26,7 +26,6 @@ def configure_ai_log():
 
 def create_app(test_config=None):
     configure_ai_log()
-    load_dotenv()
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(Config)
     if test_config:
@@ -39,7 +38,6 @@ def create_app(test_config=None):
     check_debug_host(app.debug, sys.argv, os.environ)
 
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
-    Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
 
     db.init_app(app)
     migrate.init_app(app, db, directory=str(Path(__file__).resolve().parent.parent / "migrations"))
@@ -50,9 +48,9 @@ def create_app(test_config=None):
 
     from . import models, soft_delete  # noqa: F401
     from .error_pages import register_error_pages
-    from .main import main_bp
+    from .views import register_blueprints
 
-    app.register_blueprint(main_bp)
+    register_blueprints(app)
     register_error_pages(app)
 
     @app.cli.command("ai-check")

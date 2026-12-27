@@ -8,7 +8,7 @@
 <form method="post" class="box" id="card" data-loading="Duke krijuar llogarinë…">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="theme" value="light" data-theme-field>
-  <h1 class="title"><a href="{{ url_for('main.index') }}">Fletorja</a></h1>
+  <h1 class="title"><a href="{{ url_for('dashboard.index') }}">Fletorja</a></h1>
   <p class="sub">Krijo llogarinë, bufi të ndihmon të mësosh.</p>
 
   <label class="lb" for="full_name"><span>Emri i plotë</span></label>
@@ -33,6 +33,6 @@
 
   {{ auth.alerts(errors) }}
   <button class="go" type="submit"><span class="spin" aria-hidden="true"></span><span class="gt">Krijo llogari</span></button>
-  <div class="foot">Ke llogari? <a href="{{ url_for('main.login') }}">Hyr</a></div>
+  <div class="foot">Ke llogari? <a href="{{ url_for('auth.login') }}">Hyr</a></div>
 </form>
 {% endblock %}

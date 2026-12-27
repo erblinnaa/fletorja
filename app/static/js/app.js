@@ -1,7 +1,6 @@
 (() => {
   const root = document.documentElement;
   const body = document.body;
-  const storageKey = 'velora-theme';
 
   /* Tema */
   const themeButtons = document.querySelectorAll('[data-set-theme]');
@@ -17,11 +16,7 @@
   }
 
   function saveTheme(theme) {
-    try {
-      localStorage.setItem(storageKey, theme);
-    } catch (error) {
-      // Tema ndryshon edhe kur shfletuesi nuk lejon ruajtjen.
-    }
+    window.saveTheme(theme);
 
     // Për përdoruesit e kyçur tema ruhet edhe në llogari.
     if (body.dataset.themeUrl) {

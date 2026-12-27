@@ -21,7 +21,7 @@
     </div>
     <div class="dash-actions desktop-only">
       {{ ui.add_material(side.subjects, 'header') }}
-      <a class="button" href="{{ url_for('main.create_subject') }}">+ Lëndë e re</a>
+      <a class="button" href="{{ url_for('subjects.create_subject') }}">+ Lëndë e re</a>
     </div>
   </header>
 
@@ -47,14 +47,14 @@
       <section aria-labelledby="results-title">
         <div class="h2">
           <h2 id="results-title">Rezultatet e fundit <span class="pill">{{ attempt_count }}</span></h2>
-          {% if attempts %}<a class="more" href="{{ url_for('main.history') }}">Gjithë historiku</a>{% endif %}
+          {% if attempts %}<a class="more" href="{{ url_for('quizzes.history') }}">Gjithë historiku</a>{% endif %}
         </div>
         {% if attempts %}
         <table class="grid-table results">
           <thead><tr><th scope="col">Testi</th><th scope="col" class="col-date">Data</th><th scope="col" class="col-score">Rezultati</th></tr></thead>
           <tbody>
             {% for attempt in attempts %}
-            {% set href = url_for('main.attempt_detail', attempt_id=attempt.id) %}
+            {% set href = url_for('quizzes.attempt_detail', attempt_id=attempt.id) %}
             <tr>
               <td class="c-name"><a class="cell-link" href="{{ href }}">{{ attempt.quiz.title }}<span class="ds">{{ attempt.quiz.subject.name }}</span></a></td>
               <td class="c-date numeric"><a class="cell-link" href="{{ href }}" tabindex="-1" aria-hidden="true">{{ (attempt.created_at|local).strftime('%d.%m.%Y') }}</a></td>
@@ -79,11 +79,11 @@
             {% if item.kind == 'create' %}
             <strong>Krijo test për {{ item.subject.name }}</strong>
             <span class="muted">{{ ui.count(item.materials, 'material', 'materiale') }} pa test</span>
-            <a href="{{ url_for('main.subject_detail', subject_id=item.subject.id, _anchor='krijo-test') }}">Krijo testin →</a>
+            <a href="{{ url_for('subjects.subject_detail', subject_id=item.subject.id, _anchor='krijo-test') }}">Krijo testin →</a>
             {% else %}
             <strong>Përsërit {{ item.subject.name }}</strong>
             <span class="muted">Testi i fundit para {{ item.days }} ditësh</span>
-            <a href="{{ url_for('main.quiz_detail', quiz_id=item.quiz_id) }}">Prova përsëri →</a>
+            <a href="{{ url_for('quizzes.quiz_detail', quiz_id=item.quiz_id) }}">Prova përsëri →</a>
             {% endif %}
           </li>
           {% endfor %}

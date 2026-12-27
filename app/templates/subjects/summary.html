@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Përmbledhja: {{ material.title }}{% endblock %}
 {% block content %}
-<p class="back"><a href="{{ url_for('main.subject_detail', subject_id=material.subject_id) }}">Kthehu te {{ material.subject.name }}</a></p>
+<p class="back"><a href="{{ url_for('subjects.subject_detail', subject_id=material.subject_id) }}">Kthehu te {{ material.subject.name }}</a></p>
 <h1>{{ material.title }}</h1>
 <p class="sub">Përmbledhje e krijuar me AI. Krahasoje me materialin para se të mbështetesh tek ajo.</p>
 
@@ -22,8 +22,8 @@
 </article>
 
 <div class="actions below flush">
-  <a class="button-plain" href="{{ url_for('main.subject_detail', subject_id=material.subject_id) }}">Kthehu te lënda</a>
-  <form method="post" action="{{ url_for('main.delete_summary', material_id=material.id) }}" data-confirm="Të fshihet vetëm përmbledhja? Materiali origjinal ruhet.">
+  <a class="button-plain" href="{{ url_for('subjects.subject_detail', subject_id=material.subject_id) }}">Kthehu te lënda</a>
+  <form method="post" action="{{ url_for('materials.delete_summary', material_id=material.id) }}" data-confirm="Të fshihet vetëm përmbledhja? Materiali origjinal ruhet.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button class="button-plain danger" type="submit">Fshi përmbledhjen</button>
   </form>

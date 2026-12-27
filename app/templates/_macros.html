@@ -1,5 +1,6 @@
 {% macro head(title, stylesheet='css/style.css', viewport_extra='') %}
 <meta charset="utf-8">
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1{{ viewport_extra }}">
 <title>{{ title }} | Fletorja</title>
 <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
@@ -47,14 +48,14 @@
   <div class="picker-list">
     <p class="hint">Te cila lëndë?</p>
     {% for subject in subjects %}
-    <a href="{{ url_for('main.subject_detail', subject_id=subject.id, _anchor='shto-material') }}">{{ square(subject.color) }}{{ subject.name }}</a>
+    <a href="{{ url_for('subjects.subject_detail', subject_id=subject.id, _anchor='shto-material') }}">{{ square(subject.color) }}{{ subject.name }}</a>
     {% endfor %}
   </div>
 </details>
 {% elif subjects %}
-<a class="{{ item }}" href="{{ url_for('main.subject_detail', subject_id=subjects[0].id, _anchor='shto-material') }}">Shto material</a>
+<a class="{{ item }}" href="{{ url_for('subjects.subject_detail', subject_id=subjects[0].id, _anchor='shto-material') }}">Shto material</a>
 {% else %}
 {# Materiali ka nevojë për lëndë, prandaj së pari hapet forma e lëndës #}
-<a class="{{ item }}" href="{{ url_for('main.create_subject') }}" title="Së pari krijo një lëndë">Shto material</a>
+<a class="{{ item }}" href="{{ url_for('subjects.create_subject') }}" title="Së pari krijo një lëndë">Shto material</a>
 {% endif %}
 {% endmacro %}

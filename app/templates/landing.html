@@ -14,8 +14,8 @@
 <div class="nt" aria-hidden="true"><span class="s" style="left:6%;top:12%"></span><span class="s" style="left:34%;top:7%;animation-delay:.8s"></span><span class="s" style="left:58%;top:20%;animation-delay:1.6s"></span><span class="s" style="left:76%;top:9%;animation-delay:.4s"></span><span class="s" style="left:92%;top:26%;animation-delay:2.2s"></span><span class="s" style="left:84%;top:44%;animation-delay:1.2s"></span></div>
 <div class="inner">
 <header class="bar">
-<a class="logo" href="{{ url_for('main.index') }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16" r="13" class="b"/><circle cx="10.5" cy="14" r="4.5" class="ey"/><circle cx="19.5" cy="14" r="4.5" class="ey"/><circle cx="10.5" cy="14.5" r="2" style="fill:var(--ink)"/><circle cx="19.5" cy="14.5" r="2" style="fill:var(--ink)"/><path d="M15 17 L13.5 19.5 L16.5 19.5Z" class="ac"/></svg>Fletorja</a>
-<nav class="nav" aria-label="Kryesore"><button class="tm" id="tm" type="button" hidden>natë</button><a href="{{ url_for('main.login') }}">Hyr</a></nav>
+<a class="logo" href="{{ url_for('dashboard.index') }}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16" r="13" class="b"/><circle cx="10.5" cy="14" r="4.5" class="ey"/><circle cx="19.5" cy="14" r="4.5" class="ey"/><circle cx="10.5" cy="14.5" r="2" style="fill:var(--ink)"/><circle cx="19.5" cy="14.5" r="2" style="fill:var(--ink)"/><path d="M15 17 L13.5 19.5 L16.5 19.5Z" class="ac"/></svg>Fletorja</a>
+<nav class="nav" aria-label="Kryesore"><button class="tm" id="tm" type="button" hidden>natë</button><a href="{{ url_for('auth.login') }}">Hyr</a></nav>
 </header>
 <main>
 {% for category, message in get_flashed_messages(with_categories=true) %}
@@ -26,7 +26,7 @@
 {% with home = true %}{% include "partials/_owl.html" %}{% endwith %}
 </h1>
 <p class="lead">Fletorja jote e zgjuar për studim. Ngjit shënimet e ligjëratës ose një PDF. Fletorja të bën një përmbledhje dhe një test me pyetje që dalin vetëm nga materiali yt, në shqip.</p>
-<div class="cta"><a class="p" href="{{ url_for('main.register') }}">Krijo llogari falas</a><a class="lk" href="{{ url_for('main.login') }}">Kam llogari, dua të hyj</a></div>
+<div class="cta"><a class="p" href="{{ url_for('auth.register') }}">Krijo llogari falas</a><a class="lk" href="{{ url_for('auth.login') }}">Kam llogari, dua të hyj</a></div>
 </section>
 <section class="trail">
 <h2>si funksionon, me tre hapa</h2>

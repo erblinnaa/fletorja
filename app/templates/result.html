@@ -3,7 +3,7 @@
 {% block title %}Rezultati{% endblock %}
 {% block content %}
 {% set ratio = attempt.score / attempt.total_questions if attempt.total_questions else 0 %}
-<p class="back"><a href="{{ url_for('main.history') }}">Shiko historikun</a></p>
+<p class="back"><a href="{{ url_for('quizzes.history') }}">Shiko historikun</a></p>
 <h1>Rezultati yt</h1>
 <p class="sub">
   {% if ratio == 1 %}Të gjitha përgjigjet janë të sakta.
@@ -19,8 +19,8 @@
 </dl>
 
 <div class="actions below">
-  <a class="button" href="{{ url_for('main.quiz_detail', quiz_id=attempt.quiz_id) }}">Provo përsëri</a>
-  <a class="button-plain" href="{{ url_for('main.subject_detail', subject_id=attempt.quiz.subject_id) }}">Kthehu te lënda</a>
+  <a class="button" href="{{ url_for('quizzes.quiz_detail', quiz_id=attempt.quiz_id) }}">Provo përsëri</a>
+  <a class="button-plain" href="{{ url_for('subjects.subject_detail', subject_id=attempt.quiz.subject_id) }}">Kthehu te lënda</a>
 </div>
 
 <section aria-labelledby="review-title">

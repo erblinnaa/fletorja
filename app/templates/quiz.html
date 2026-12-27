@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{{ quiz.title }}{% endblock %}
 {% block content %}
-<p class="back"><a href="{{ url_for('main.subject_detail', subject_id=quiz.subject_id) }}">Kthehu te {{ quiz.subject.name }}</a></p>
+<p class="back"><a href="{{ url_for('subjects.subject_detail', subject_id=quiz.subject_id) }}">Kthehu te {{ quiz.subject.name }}</a></p>
 <h1>{{ quiz.title }}</h1>
 <p class="sub">{{ quiz.questions_json|length }} pyetje. Zgjidh vetëm një alternativë për secilën.</p>
 
-<form method="post" action="{{ url_for('main.submit_quiz', quiz_id=quiz.id) }}" class="form-stack">
+<form method="post" action="{{ url_for('quizzes.submit_quiz', quiz_id=quiz.id) }}" class="form-stack">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   {% for question in quiz.questions_json %}
     {% set question_index = loop.index0 %}
