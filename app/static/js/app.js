@@ -37,6 +37,12 @@
   });
   showTheme(root.dataset.theme);
 
+  /* "Ruaj si PDF": dialogu i printimit, me stilin e @media print */
+  document.querySelectorAll('[data-print]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  });
+
   /* Fleta "+" në telefon */
   const sheet = document.getElementById('add-sheet');
   const sheetButton = document.querySelector('[data-sheet-open]');

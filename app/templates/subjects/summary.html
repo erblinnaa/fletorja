@@ -22,6 +22,7 @@
 </article>
 
 <div class="actions below flush">
+  <button class="button-outline" type="button" data-print hidden>Ruaj si PDF</button>
   <a class="button-plain" href="{{ url_for('subjects.subject_detail', subject_id=material.subject_id) }}">Kthehu te lënda</a>
   <form method="post" action="{{ url_for('materials.delete_summary', material_id=material.id) }}" data-confirm="Të fshihet vetëm përmbledhja? Materiali origjinal ruhet.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

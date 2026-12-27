@@ -350,3 +350,20 @@ input[type="radio"] { accent-color: var(--n-acc); width: 16px; height: 16px; mar
   *, *::before, *::after { transition: none !important; }
   .spinner { animation-duration: 2.4s; }
 }
+
+/* Printimi / "Ruaj si PDF": vetëm përmbajtja, gjithmonë e zezë mbi të bardhë */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --n-bg: #FFFFFF; --n-side: #F7F7F5; --n-txt: #111111; --n-mut: #555555; --n-line: #CCCCCC; --n-acc: #1F3F7A;
+    color-scheme: light;
+  }
+  .sidebar, .topbar, .bottom-nav, .flash-stack, .skip-link, .back, .actions { display: none !important; }
+  .app-shell { display: block; }
+  .main-content, .main-content.wide { max-width: none; padding: 0; }
+  h1 { font-size: 22px; }
+  .reading { font-size: 12pt; }
+  .reading h2, .reading h3 { break-after: avoid; }
+  .reading li, .reading pre { break-inside: avoid; }
+  .reading pre { overflow: visible; }
+  .reading code { white-space: pre-wrap; }
+}
