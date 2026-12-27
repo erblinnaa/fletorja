@@ -10,7 +10,7 @@
   {{ tab('subjects.subject_list', 'Lëndët', in_subjects) }}
   {# Pa JavaScript butoni hap faqen e lëndës së re #}
   <a class="plus" href="{{ url_for('subjects.create_subject') }}" aria-label="Shto" data-sheet-open aria-controls="add-sheet">+</a>
-  {{ tab('quizzes.history', 'Historiku', here in ['quizzes.history', 'quizzes.attempt_detail']) }}
+  {{ tab('quizzes.history', 'Historiku', here in ['quizzes.history', 'quizzes.attempt_detail', 'quizzes.retry_wrong']) }}
   {{ tab('auth.settings', 'Cilësimet', here == 'auth.settings') }}
 </nav>
 

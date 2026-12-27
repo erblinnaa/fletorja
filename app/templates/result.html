@@ -20,31 +20,14 @@
 
 <div class="actions below">
   <a class="button" href="{{ url_for('quizzes.quiz_detail', quiz_id=attempt.quiz_id) }}">Provo përsëri</a>
+  {% if review|rejectattr('is_correct')|list %}
+  <a class="button-outline" href="{{ url_for('quizzes.retry_wrong', attempt_id=attempt.id) }}">Përsërit vetëm gabimet</a>
+  {% endif %}
   <a class="button-plain" href="{{ url_for('subjects.subject_detail', subject_id=attempt.quiz.subject_id) }}">Kthehu te lënda</a>
 </div>
 
 <section aria-labelledby="review-title">
   <div class="h2"><h2 id="review-title">Përgjigjet e tua</h2></div>
-  <ol class="review-list">
-    {% for item in review %}
-    <li class="review-item {{ 'is-correct' if item.is_correct else 'is-wrong' }}">
-      <span class="tag {{ 'tag-ok' if item.is_correct else 'tag-bad' }}">{{ 'Saktë' if item.is_correct else ('Gabim' if item.chosen is not none else 'Pa përgjigje') }}</span>
-      <h3>{{ loop.index }}. {{ item.question }}</h3>
-      <dl>
-        <dt>Përgjigjja jote</dt>
-        <dd>{{ item.chosen if item.chosen is not none else 'Nuk u përgjigj' }}</dd>
-        <dt>Përgjigjja e saktë</dt>
-        <dd>{{ item.correct if item.correct is not none else 'Nuk është ruajtur' }}</dd>
-        {% if item.explanation %}
-        <dt>Shpjegimi</dt>
-        <dd>{{ item.explanation }}</dd>
-        {% endif %}
-      </dl>
-      {% if item.source_excerpt %}
-      <blockquote class="source"><cite>Fragmenti nga materiali</cite>{{ item.source_excerpt }}</blockquote>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ol>
+  {% include "partials/_review.html" %}
 </section>
 {% endblock %}

@@ -1,0 +1,21 @@
+<ol class="review-list">
+  {% for item in review %}
+  <li class="review-item {{ 'is-correct' if item.is_correct else 'is-wrong' }}">
+    <span class="tag {{ 'tag-ok' if item.is_correct else 'tag-bad' }}">{{ 'Saktë' if item.is_correct else ('Gabim' if item.chosen is not none else 'Pa përgjigje') }}</span>
+    <h3>{{ item.number }}. {{ item.question }}</h3>
+    <dl>
+      <dt>Përgjigjja jote</dt>
+      <dd>{{ item.chosen if item.chosen is not none else 'Nuk u përgjigj' }}</dd>
+      <dt>Përgjigjja e saktë</dt>
+      <dd>{{ item.correct if item.correct is not none else 'Nuk është ruajtur' }}</dd>
+      {% if item.explanation %}
+      <dt>Shpjegimi</dt>
+      <dd>{{ item.explanation }}</dd>
+      {% endif %}
+    </dl>
+    {% if item.source_excerpt %}
+    <blockquote class="source"><cite>Fragmenti nga materiali</cite>{{ item.source_excerpt }}</blockquote>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

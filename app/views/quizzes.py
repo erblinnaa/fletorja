@@ -124,12 +124,13 @@ def submit_quiz(quiz_id):
     )
 
 
-def review_answers(attempt):
+def review_answers(questions, answers, only=None):
     """Lidh çdo pyetje me përgjigjen e studentit dhe atë të saktë."""
-    answers = attempt.answers_json or {}
     review = []
 
-    for index, question in enumerate(attempt.quiz.questions_json):
+    for index, question in enumerate(questions):
+        if only is not None and index not in only:
+            continue
         options = question.get("options") or []
         correct_index = question.get("correct_index")
         answer = str(answers.get(str(index), ""))
@@ -142,6 +143,7 @@ def review_answers(attempt):
 
         review.append(
             {
+                "number": len(review) + 1,
                 "question": question.get("question", ""),
                 "chosen": option_text(chosen),
                 "correct": option_text(correct_index),
@@ -154,18 +156,48 @@ def review_answers(attempt):
     return review
 
 
+def owned_attempt(attempt_id):
+    return QuizAttempt.query.filter_by(id=attempt_id, user_id=current_user.id).first_or_404()
+
+
+def attempt_review(attempt):
+    return review_answers(attempt.quiz.questions_json, attempt.answers_json or {})
+
+
+@bp.route("/attempts/<int:attempt_id>/retry", methods=["GET", "POST"])
+@login_required
+def retry_wrong(attempt_id):
+    """Ushtrim vetëm me pyetjet e gabuara. Nuk ruhet, që mesatarja të mos ndryshojë."""
+    attempt = owned_attempt(attempt_id)
+    questions = attempt.quiz.questions_json
+    wrong = {index for index, item in enumerate(attempt_review(attempt)) if not item["is_correct"]}
+    if not wrong:
+        flash("Nuk ke asnjë gabim për të përsëritur.", "success")
+        return redirect(url_for("quizzes.attempt_detail", attempt_id=attempt.id))
+
+    review = None
+    if request.method == "POST":
+        answers = {str(index): request.form.get(f"answer_{index}", "") for index in wrong}
+        review = review_answers(questions, answers, only=wrong)
+
+    return render_template(
+        "retry.html",
+        attempt=attempt,
+        wrong=[(index, questions[index]) for index in sorted(wrong)],
+        review=review,
+        score=sum(item["is_correct"] for item in review or []),
+    )
+
+
 @bp.get("/attempts/<int:attempt_id>")
 @login_required
 def attempt_detail(attempt_id):
-    attempt = QuizAttempt.query.filter_by(
-        id=attempt_id,
-        user_id=current_user.id,
-    ).first_or_404()
+    attempt = owned_attempt(attempt_id)
 
     return render_template(
         "result.html",
         attempt=attempt,
-        review=review_answers(attempt),
+        review=attempt_review(attempt),
     )
 
 
