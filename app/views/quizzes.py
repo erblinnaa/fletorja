@@ -7,7 +7,7 @@ from ..ai_service import AIServiceError, generate_quiz
 from ..extensions import db
 from ..models import Quiz, QuizAttempt
 from ..overview import quiz_title
-from .common import MIN_AI_CHARS, owned_quiz, owned_subject, too_short_for_ai, user_attempts
+from .common import MIN_AI_CHARS, owned_quiz, owned_subject, too_short_for_ai, user_attempts, warn_if_truncated
 
 
 bp = Blueprint("quizzes", __name__)
@@ -63,6 +63,7 @@ def create_quiz(subject_id):
         db.session.commit()
 
         flash("Testi u krijua me sukses.", "success")
+        warn_if_truncated(material.content)
         return redirect(url_for("quizzes.quiz_detail", quiz_id=quiz.id))
 
     except AIServiceError as exc:

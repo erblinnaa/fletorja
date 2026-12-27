@@ -17,6 +17,7 @@ from .common import (
     owned_subject,
     render_subject,
     too_short_for_ai,
+    warn_if_truncated,
 )
 
 
@@ -133,6 +134,7 @@ def summarize(material_id):
             material.summary = summarize_material(material.content)
             db.session.commit()
             flash("Përmbledhja u krijua.", "success")
+            warn_if_truncated(material.content)
         except AIServiceError as exc:
             flash(str(exc), "danger")
 

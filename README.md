@@ -120,6 +120,14 @@ Për zhvillim lokal shto `--debug`. Debug-u nuk lejohet së bashku me një `--ho
 - Cookie-t kërkojnë HTTPS kudo përveç localhost (`SESSION_COOKIE_SECURE`).
 - Varësitë u përditësuan sipas njoftimeve zyrtare: [pypdf GHSA-vxwm-8m4v-3m2w](https://github.com/advisories/GHSA-vxwm-8m4v-3m2w), [Flask GHSA-4grg-w6v8-c28g](https://github.com/advisories/GHSA-4grg-w6v8-c28g), [Flask GHSA-68rp-wp8r-4726](https://github.com/advisories/GHSA-68rp-wp8r-4726).
 
+## Fjalëkalim i harruar
+
+Nuk ka server email-i, prandaj fjalëkalimi ndryshohet nga kompjuteri ku punon aplikacioni:
+
+```cmd
+flask --app run.py reset-password email@shembull.com
+```
+
 ## Shërbimet AI dhe zinxhiri rezervë
 
 `AI_PROVIDER` pranon një shërbim të vetëm (p.sh. `ollama`) ose një listë të ndarë me presje. Rendi i rekomanduar:

@@ -1,7 +1,7 @@
 """Ndihmësit që përdorin disa blueprint-e."""
 
 
-from flask import flash, render_template
+from flask import current_app, flash, render_template
 from flask_login import current_user
 from sqlalchemy.orm import joinedload, selectinload
 
@@ -16,6 +16,17 @@ MIN_AI_CHARS = 80
 
 def too_short_for_ai(content):
     return len(" ".join(content.split())) < MIN_AI_CHARS
+
+
+def warn_if_truncated(content):
+    """AI lexon vetëm fillimin e materialeve shumë të gjata; studenti duhet ta dijë."""
+    limit = current_app.config["AI_MAX_INPUT_CHARS"]
+    if len(content) > limit:
+        flash(
+            f"Materiali është i gjatë: AI përdori vetëm {limit:,} shkronjat e para nga "
+            f"{len(content):,}. Për pjesën tjetër, ndaje në materiale më të vogla.".replace(",", " "),
+            "warning",
+        )
 
 
 def owned_subject(subject_id):

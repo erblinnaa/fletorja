@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 
+import click
 from dotenv import load_dotenv
 from flask import Flask
 
@@ -53,10 +54,30 @@ def create_app(test_config=None):
     register_blueprints(app)
     register_error_pages(app)
 
+    register_commands(app)
+    return app
+
+
+def register_commands(app):
+    @app.cli.command("reset-password")
+    @click.argument("email")
+    @click.password_option("--password", prompt="Fjalëkalimi i ri", confirmation_prompt="Përsërite")
+    def reset_password_command(email, password):
+        """Vendos fjalëkalim të ri për një llogari (kur studenti e harron)."""
+        from .models import User
+
+        user = User.query.filter_by(email=email.strip().lower()).first()
+        if not user:
+            raise click.ClickException("Nuk ka llogari me këtë email.")
+        if len(password) < 8:
+            raise click.ClickException("Fjalëkalimi duhet të ketë të paktën 8 karaktere.")
+        user.set_password(password)
+        db.session.commit()
+        click.echo("Fjalëkalimi u ndryshua.")
+
     @app.cli.command("ai-check")
     def ai_check_command():
         """Kontrollon shërbimet AI të konfiguruara (një ose zinxhir)."""
-        from click import ClickException
         from .ai.factory import create_provider, provider_names
         from .ai.errors import (
             AIProviderConfigurationError,
@@ -69,9 +90,9 @@ def create_app(test_config=None):
             provider = create_provider()
             status = provider.healthcheck()
         except AIProviderConfigurationError as exc:
-            raise ClickException(f"Gabim konfigurimi: {exc}") from exc
+            raise click.ClickException(f"Gabim konfigurimi: {exc}") from exc
         except AIProviderError as exc:
-            raise ClickException(f"Gabim gjatë kontrollit të API-së: {exc}") from exc
+            raise click.ClickException(f"Gabim gjatë kontrollit të API-së: {exc}") from exc
 
         for item in status.get("providers", [status]):
             state = "po" if item.get("available") else "jo"
@@ -79,5 +100,3 @@ def create_app(test_config=None):
             if item.get("error"):
                 line += f"  [{item['error']}]"
             print(line)
-
-    return app
