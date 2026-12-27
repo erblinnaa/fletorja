@@ -1,42 +1,4 @@
 (() => {
-  const root = document.documentElement;
-  const body = document.body;
-
-  /* Tema */
-  const themeButtons = document.querySelectorAll('[data-set-theme]');
-
-  function showTheme(theme) {
-    root.dataset.theme = theme;
-    themeButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.setTheme === theme));
-    });
-    document.querySelectorAll('input[type="radio"][name="theme"]').forEach((radio) => {
-      radio.checked = radio.value === theme;
-    });
-  }
-
-  function saveTheme(theme) {
-    window.saveTheme(theme);
-
-    // Për përdoruesit e kyçur tema ruhet edhe në llogari.
-    if (body.dataset.themeUrl) {
-      fetch(body.dataset.themeUrl, {
-        method: 'POST',
-        headers: { 'X-Requested-With': 'fetch', 'X-CSRFToken': body.dataset.csrf },
-        body: new URLSearchParams({ theme }),
-        keepalive: true,
-      }).catch(() => {});
-    }
-  }
-
-  themeButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      showTheme(button.dataset.setTheme);
-      saveTheme(button.dataset.setTheme);
-    });
-  });
-  showTheme(root.dataset.theme);
-
   /* "Ruaj si PDF": dialogu i printimit, me stilin e @media print */
   document.querySelectorAll('[data-print]').forEach((button) => {
     button.hidden = false;

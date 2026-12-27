@@ -62,11 +62,6 @@ a { color: var(--n-acc); text-underline-offset: 3px; text-decoration-thickness: 
 
 .ws { display: flex; align-items: center; gap: 8px; padding: 6px 8px; color: var(--n-txt); font-weight: 600; text-decoration: none; }
 
-.theme-switch { display: flex; width: max-content; margin: 0; padding: 0; border: 1px solid var(--n-line); border-radius: 5px; overflow: hidden; }
-.theme-switch button { padding: 4px 10px; border: 0; background: none; color: var(--n-mut); font: 400 12px var(--sans); cursor: pointer; }
-.theme-switch button[aria-pressed="true"] { background: var(--n-bg); color: var(--n-txt); font-weight: 500; }
-.theme-switch button:focus-visible { outline-offset: -2px; }
-
 /* Tabelat */
 table { width: 100%; border-collapse: collapse; }
 th { padding: 7px 8px; border-block: 1px solid var(--n-line); color: var(--n-mut); font-size: 12.5px; font-weight: 400; text-align: left; }
@@ -289,7 +284,7 @@ input[type="radio"] { accent-color: var(--n-acc); width: 16px; height: 16px; mar
   .sign-out { margin-top: 16px; }
 
   /* Prekja: së paku 44px */
-  .button, .button-plain, .button-outline, .theme-switch button, .flash-close { min-height: 44px; }
+  .button, .button-plain, .button-outline, .flash-close { min-height: 44px; }
   .flash-close { min-width: 44px; }
   input[type="text"], select, .option { min-height: 44px; }
   .option { align-items: center; }

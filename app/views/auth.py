@@ -124,20 +124,12 @@ def settings():
     if request.method == "POST":
         selected_theme = request.form.get("theme", "").strip().lower()
 
-        # Ndërruesi i temës në shirit e ruan zgjedhjen në sfond.
-        in_background = request.headers.get("X-Requested-With") == "fetch"
-
         if selected_theme not in {"light", "dark"}:
-            if in_background:
-                return ("", 400)
             flash("Zgjidh një temë të vlefshme.", "danger")
             return redirect(url_for("auth.settings"))
 
         current_user.theme = selected_theme
         db.session.commit()
-
-        if in_background:
-            return ("", 204)
 
         flash("Preferenca e pamjes u ruajt.", "success")
         return redirect(url_for("auth.settings"))

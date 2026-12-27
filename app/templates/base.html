@@ -10,7 +10,7 @@
   {% block head_extra %}{% endblock %}
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
-<body data-theme-url="{{ url_for('auth.settings') }}" data-csrf="{{ csrf_token() }}">
+<body>
   <a class="skip-link" href="#main">Kalo te përmbajtja</a>
 
   {% include "partials/_topbar.html" %}
