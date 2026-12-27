@@ -327,7 +327,7 @@ def test_chain_skips_a_provider_that_is_not_ready():
 
 def test_public_service_applies_the_total_limit_to_a_single_provider(monkeypatch):
     slow = SlowProvider("groq", 2)
-    monkeypatch.setattr(ai_service, "create_provider", lambda: slow)
+    monkeypatch.setattr(ai_service, "create_provider", lambda names=None: slow)
     application = _app(AI_PROVIDER="groq", AI_TOTAL_TIMEOUT_SECONDS=0.2)
     with application.app_context(), pytest.raises(ai_service.AIServiceError, match="brenda 0.2 sekondave"):
         ai_service.summarize_material(MATERIAL)

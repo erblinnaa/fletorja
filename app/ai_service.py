@@ -24,8 +24,9 @@ class AIServiceError(Exception):
     """Public application-level error for AI generation failures."""
 
 
-def _service():
-    provider = create_provider()
+def _service(offline=False):
+    # Zgjedhja offline nuk kalon kurrë te shërbimet cloud.
+    provider = create_provider(["ollama"] if offline else None)
     # Edhe një shërbim i vetëm kalon nga zinxhiri, që të vlejë kufiri i kohës.
     if not isinstance(provider, FallbackProvider):
         provider = FallbackProvider([provider])
@@ -41,8 +42,8 @@ def _service():
     )
 
 
-def _raise_public_error(exc):
-    names = provider_names()
+def _raise_public_error(exc, offline=False):
+    names = ["ollama"] if offline else provider_names()
     only_local = names == ["ollama"]
     is_chain = len(names) > 1
 
@@ -83,15 +84,15 @@ def _raise_public_error(exc):
     raise AIServiceError(message) from exc
 
 
-def summarize_material(content):
+def summarize_material(content, offline=False):
     try:
-        return _service().summarize_material(content)
+        return _service(offline).summarize_material(content)
     except AIProviderError as exc:
-        _raise_public_error(exc)
+        _raise_public_error(exc, offline)
 
 
-def generate_quiz(content, question_count=5):
+def generate_quiz(content, question_count=5, offline=False):
     try:
-        return _service().generate_quiz(content, question_count)
+        return _service(offline).generate_quiz(content, question_count)
     except AIProviderError as exc:
-        _raise_public_error(exc)
+        _raise_public_error(exc, offline)

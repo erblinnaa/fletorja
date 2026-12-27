@@ -60,7 +60,9 @@ def create_quiz(subject_id):
         questions = cached(current_user.id, "quiz", key)
         # Nëse studenti e ka ende atë test, ai do pyetje të reja.
         if not questions or has_quiz_with(questions):
-            questions = generate_quiz(material.content, question_count)
+            questions = generate_quiz(
+                material.content, question_count, offline=current_user.offline_ai
+            )
             remember(current_user.id, "quiz", key, questions)
 
         quiz = Quiz(

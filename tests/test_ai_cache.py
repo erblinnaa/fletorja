@@ -18,11 +18,11 @@ def app():
 def calls(monkeypatch):
     made = []
 
-    def summarize(content):
+    def summarize(content, offline=False):
         made.append("summary")
         return f"Titulli {len(made)}\n\nPërfundim:\nFund."
 
-    def quiz(content, count):
+    def quiz(content, count, offline=False):
         made.append("quiz")
         return [{"question": f"Pyetja {len(made)}", "options": list("abcd"), "correct_index": 0}]
 

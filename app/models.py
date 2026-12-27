@@ -31,6 +31,8 @@ class User(UserMixin, db.Model):
         default="light",
         server_default="light",
     )
+    # AI lokale (Ollama): teksti nuk del nga kompjuteri, por është shumë më e ngadaltë.
+    offline_ai = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     created_at = db.Column(db.DateTime(timezone=True), default=utc_now, nullable=False)
 
     subjects = db.relationship(

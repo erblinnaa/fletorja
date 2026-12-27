@@ -158,6 +158,10 @@ Si funksionon:
 
 Kur përdor shërbimet cloud, teksti i materialit dërgohet te ofruesi përkatës. Për përpunim vetëm lokal vendos `AI_PROVIDER=ollama`.
 
+### AI lokale (offline)
+
+Te **Cilësimet** çdo student mund të zgjedhë "Përdor AI lokale (offline)". Atëherë përdoret vetëm Ollama (teksti nuk dërgohet jashtë), me kufirin e vet `OLLAMA_TIMEOUT_SECONDS`. Pa GPU të fortë është shumë e ngadaltë.
+
 ### Gemini dhe Mistral
 
 Modeli i paracaktuar i Gemini është `gemini-3.5-flash-lite`. Nëse kthen vazhdimisht 503, zgjidh një model tjetër me `GEMINI_MODEL` dhe kontrollo me `flask --app run.py ai-check`.

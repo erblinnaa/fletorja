@@ -143,13 +143,14 @@ def summarize(material_id):
             "warning",
         )
     else:
+        offline = current_user.offline_ai
         key = cache_key(material.content)
         summary = cached(current_user.id, "summary", key)
         try:
             if summary:
                 flash("I njëjti tekst ishte përmbledhur më parë, ndaj u përdor ajo përmbledhje.", "success")
             else:
-                summary = summarize_material(material.content)
+                summary = summarize_material(material.content, offline=offline)
                 remember(current_user.id, "summary", key, summary)
                 flash("Përmbledhja u krijua.", "success")
             material.summary = summary

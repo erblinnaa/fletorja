@@ -35,7 +35,7 @@ def test_student_is_told_when_only_part_of_the_material_is_used(app, monkeypatch
     register(client)
     client.post("/subjects/new", data={"name": "A"})
     client.post("/subjects/1/materials", data={"title": "Gjatë", "content": "fjalë " * 100})
-    monkeypatch.setattr("app.views.materials.summarize_material", lambda content: "Titulli\n\nPërfundim:\nFund.")
+    monkeypatch.setattr("app.views.materials.summarize_material", lambda content, offline=False: "Titulli\n\nPërfundim:\nFund.")
     html = client.post("/materials/1/summarize", follow_redirects=True).get_data(as_text=True)
     assert "vetëm 200 shkronjat e para" in html
     with app.app_context():

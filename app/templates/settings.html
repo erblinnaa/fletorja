@@ -18,6 +18,19 @@
   <button class="button" type="submit" data-loading="Po ruhet…">Ruaj cilësimet</button>
 </form>
 
+<section aria-labelledby="ai-title">
+  <div class="h2"><h2 id="ai-title">Inteligjenca artificiale</h2></div>
+  <form method="post" action="{{ url_for('auth.settings') }}" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="section" value="ai">
+    <label class="option">
+      <input type="checkbox" name="offline_ai" value="1" {% if current_user.offline_ai %}checked{% endif %}>
+      <span><strong>Përdor AI lokale (offline)</strong><small>Kujdes: në këtë kompjuter është shumë e ngadaltë. Një përmbledhje ose test mund të zgjasë shumë minuta ose të dështojë. Teksti nuk dërgohet jashtë kompjuterit. Kërkon Ollama të nisur.</small></span>
+    </label>
+    <button class="button" type="submit" data-loading="Po ruhet…">Ruaj zgjedhjen</button>
+  </form>
+</section>
+
 <section aria-labelledby="account-title">
   <div class="h2"><h2 id="account-title">Llogaria</h2></div>
   <dl class="props">

@@ -115,6 +115,12 @@ def logout():
 @bp.route("/settings", methods=["GET", "POST"])
 @login_required
 def settings():
+    if request.method == "POST" and request.form.get("section") == "ai":
+        current_user.offline_ai = request.form.get("offline_ai") == "1"
+        db.session.commit()
+        flash("Zgjedhja e AI u ruajt.", "success")
+        return redirect(url_for("auth.settings"))
+
     if request.method == "POST":
         selected_theme = request.form.get("theme", "").strip().lower()
 

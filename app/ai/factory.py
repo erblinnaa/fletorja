@@ -57,8 +57,8 @@ def _build_single(name: str):
     )
 
 
-def create_provider():
-    names = provider_names()
+def create_provider(names: list[str] | None = None):
+    names = names or provider_names()
 
     if len(names) == 1:
         return _build_single(names[0])
