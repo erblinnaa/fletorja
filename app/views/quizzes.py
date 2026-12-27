@@ -3,14 +3,20 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
+from ..ai_cache import cache_key, cached, remember
 from ..ai_service import AIServiceError, generate_quiz
 from ..extensions import db
-from ..models import Quiz, QuizAttempt
+from ..models import Quiz, QuizAttempt, Subject
 from ..overview import quiz_title
 from .common import MIN_AI_CHARS, owned_quiz, owned_subject, too_short_for_ai, user_attempts, warn_if_truncated
 
 
 bp = Blueprint("quizzes", __name__)
+
+
+def has_quiz_with(questions):
+    own = Quiz.query.join(Subject).filter(Subject.user_id == current_user.id)
+    return any(quiz.questions_json == questions for quiz in own)
 
 
 def chosen_index(answer):
@@ -50,7 +56,12 @@ def create_quiz(subject_id):
         )
 
     try:
-        questions = generate_quiz(material.content, question_count)
+        key = cache_key(material.content, question_count)
+        questions = cached(current_user.id, "quiz", key)
+        # Nëse studenti e ka ende atë test, ai do pyetje të reja.
+        if not questions or has_quiz_with(questions):
+            questions = generate_quiz(material.content, question_count)
+            remember(current_user.id, "quiz", key, questions)
 
         quiz = Quiz(
             subject=subject,

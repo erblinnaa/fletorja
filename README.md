@@ -128,6 +128,10 @@ Nuk ka server email-i, prandaj fjalëkalimi ndryshohet nga kompjuteri ku punon a
 flask --app run.py reset-password email@shembull.com
 ```
 
+## Cache i përgjigjeve AI
+
+I njëjti tekst nuk përpunohet dy herë për të njëjtin student: përmbledhja merret nga ruajtja (fshirja e përmbledhjes e pastron, që të krijohet një e re). Testi nga ruajtja përdoret vetëm kur studenti nuk e ka më atë test. Kur shtohet një material me tekst identik me një tjetër, shfaqet paralajmërim.
+
 ## Shërbimet AI dhe zinxhiri rezervë
 
 `AI_PROVIDER` pranon një shërbim të vetëm (p.sh. `ollama`) ose një listë të ndarë me presje. Rendi i rekomanduar:

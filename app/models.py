@@ -1,7 +1,9 @@
 
+import hashlib
 from datetime import datetime, timezone
 
 from flask_login import UserMixin
+from sqlalchemy.orm import validates
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .extensions import db, login_manager
@@ -9,6 +11,11 @@ from .extensions import db, login_manager
 
 def utc_now():
     return datetime.now(timezone.utc)
+
+
+def content_digest(content: str) -> str:
+    """I njëjti tekst, edhe me rreshta të ndryshëm, jep të njëjtin hash."""
+    return hashlib.sha256(" ".join(content.split()).encode("utf-8")).hexdigest()
 
 
 class User(UserMixin, db.Model):
@@ -91,6 +98,7 @@ class Material(db.Model):
     )
     title = db.Column(db.String(180), nullable=False)
     content = db.Column(db.Text, nullable=False)
+    content_hash = db.Column(db.String(64), index=True)
     original_filename = db.Column(db.String(255))
     mime_type = db.Column(db.String(100))
     summary = db.Column(db.Text)
@@ -100,6 +108,11 @@ class Material(db.Model):
 
     subject = db.relationship("Subject", back_populates="materials")
     quizzes = db.relationship("Quiz", back_populates="material")
+
+    @validates("content")
+    def _hash_content(self, key, content):
+        self.content_hash = content_digest(content)
+        return content
 
 
 class Quiz(db.Model):
@@ -154,3 +167,15 @@ class QuizAttempt(db.Model):
 
     quiz = db.relationship("Quiz", back_populates="attempts")
     student = db.relationship("User", back_populates="attempts")
+
+
+class AICacheEntry(db.Model):
+    __tablename__ = "ai_cache"
+    __table_args__ = (db.UniqueConstraint("user_id", "kind", "key", name="uq_ai_cache_entry"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    kind = db.Column(db.String(30), nullable=False)
+    key = db.Column(db.String(64), nullable=False)
+    payload = db.Column(db.JSON, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utc_now, nullable=False)

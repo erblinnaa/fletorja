@@ -5,9 +5,10 @@ from flask_login import current_user, login_required
 from pypdf import PdfReader
 from werkzeug.utils import secure_filename
 
+from ..ai_cache import cache_key, cached, forget, remember
 from ..ai_service import AIServiceError, summarize_material
 from ..extensions import db
-from ..models import Material, utc_now
+from ..models import Material, Subject, content_digest, utc_now
 from ..soft_delete import deleted_material
 from ..summary_format import parse_summary
 from .common import (
@@ -77,6 +78,12 @@ def add_material(subject_id):
     if errors:
         return render_subject(subject, errors)
 
+    twin = (
+        Material.query.join(Subject)
+        .filter(Subject.user_id == current_user.id, Material.content_hash == content_digest(content))
+        .first()
+    )
+
     material = Material(
         subject=subject,
         title=title,
@@ -89,6 +96,12 @@ def add_material(subject_id):
     db.session.commit()
 
     flash("Materiali u ruajt dhe është gati për përpunim.", "success")
+    if twin:
+        flash(
+            f"Kujdes: ky tekst është i njëjtë me materialin “{twin.title}” te lënda "
+            f"“{twin.subject.name}”. Nëse e ngarkove dy herë, fshije njërin.",
+            "warning",
+        )
     return redirect(url_for("subjects.subject_detail", subject_id=subject.id))
 
 
@@ -130,10 +143,17 @@ def summarize(material_id):
             "warning",
         )
     else:
+        key = cache_key(material.content)
+        summary = cached(current_user.id, "summary", key)
         try:
-            material.summary = summarize_material(material.content)
+            if summary:
+                flash("I njëjti tekst ishte përmbledhur më parë, ndaj u përdor ajo përmbledhje.", "success")
+            else:
+                summary = summarize_material(material.content)
+                remember(current_user.id, "summary", key, summary)
+                flash("Përmbledhja u krijua.", "success")
+            material.summary = summary
             db.session.commit()
-            flash("Përmbledhja u krijua.", "success")
             warn_if_truncated(material.content)
         except AIServiceError as exc:
             flash(str(exc), "danger")
@@ -168,6 +188,8 @@ def delete_summary(material_id):
     subject_id = material.subject_id
 
     material.summary = None
+    # Kush e fshin përmbledhjen do një të re, jo të njëjtën nga cache-i.
+    forget(current_user.id, "summary", cache_key(material.content))
     db.session.commit()
 
     flash(
